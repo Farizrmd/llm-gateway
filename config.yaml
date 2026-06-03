@@ -1,0 +1,46 @@
+# LLM Gateway Configuration
+# Unified API for multiple LLM providers
+
+port: 8000
+host: "0.0.0.0"
+default_provider: openai
+default_model: gpt-4o-mini
+
+# Response cache
+cache_enabled: true
+cache_ttl: 3600      # 1 hour
+cache_max_size: 1000
+
+# Rate limiting
+rate_limit_rpm: 100  # per API key
+
+# API keys for gateway authentication (optional)
+api_keys: []
+
+# Provider configurations
+providers:
+  openai:
+    api_base: "https://api.openai.com/v1"
+    api_key: "${OPENAI_API_KEY}"    # Set via env var
+    default_model: "gpt-4o-mini"
+    priority: 1
+    max_rpm: 60
+    enabled: true
+
+  # Anthropic (via OpenAI-compatible proxy)
+  # anthropic:
+  #   api_base: "https://api.anthropic.com/v1"
+  #   api_key: "${ANTHROPIC_API_KEY}"
+  #   default_model: "claude-3-5-sonnet-20241022"
+  #   priority: 2
+  #   enabled: true
+  #   headers:
+  #     anthropic-version: "2023-06-01"
+
+  # Ollama (local, free)
+  ollama:
+    api_base: "http://localhost:11434/v1"
+    api_key: "ollama"
+    default_model: "llama3.2"
+    priority: 10
+    enabled: false
